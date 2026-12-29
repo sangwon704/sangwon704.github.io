@@ -5,80 +5,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>갈아타기 손익 계산기 | 알뜰폰·인터넷·구독 갈아타기</title>
 <meta name="description" content="알뜰폰·인터넷·구독 갈아타기 손익 계산기. 위약금·사은품·할인 종료 후 요금까지 반영해 6·12·24·36개월 기준 예상 순이득과 손익분기 개월을 바로 계산해요.">
-<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="갈아타기 손익 계산기">
 <meta property="og:description" content="위약금·사은품·할인 종료 후 요금까지 넣어 갈아타는 게 실제로 이득인지 바로 계산해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%235EEAD4' font-family='system-ui,sans-serif' font-weight='700'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182F6'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-weight='800'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
-    --ground: #F6F7F9;
+    color-scheme: light dark;
+    --ground: #F4F6F9;
     --card: #FFFFFF;
-    --fill: #F3F4F6;
-    --text: #111214;
-    --quiet: #6B7078;
-    --faint: #9AA0A8;
-    --key: #111214;
-    --on-key: #FFFFFF;
+    --fill: #F5F7FA;
+    --fill-strong: #EDF0F5;
+    --line: #E8ECF2;
+    --line-strong: #DCE2EB;
+    --text: #111827;
+    --quiet: #6B7280;
+    --faint: #9CA3AF;
+    --accent: #3182F6;
+    --accent-tint: #EEF5FF;
+    --good: #1B64DA;
+    --loss: #D92D20;
+    --loss-tint: #FEF2F2;
+    --track: #E9EDF3;
+    --bar-old: #C3CCD9;
+    --shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 10px 28px rgba(17, 24, 39, 0.05);
+    --hero-shadow: 0 2px 4px rgba(17, 24, 39, 0.04), 0 18px 44px rgba(17, 24, 39, 0.08);
+    --focus-ring: rgba(49, 130, 246, 0.18);
+    --figure-line: rgba(49, 130, 246, 0.12);
+    --figure-line-loss: rgba(217, 45, 32, 0.14);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --ground: #101114;
-      --card: #1B1D22;
-      --fill: rgba(255, 255, 255, 0.08);
-      --text: #F4F5F7;
-      --quiet: #B6BAC4;
-      --faint: #7E8490;
-      --key: #F4F5F7;
-      --on-key: #111214;
+      --ground: #0F1115;
+      --card: #181B21;
+      --fill: #1E222A;
+      --fill-strong: #242933;
+      --line: #2A2F39;
+      --line-strong: #343A46;
+      --text: #F3F4F6;
+      --quiet: #9CA3AF;
+      --faint: #6B7280;
+      --accent: #4C8DF8;
+      --accent-tint: rgba(49, 130, 246, 0.16);
+      --good: #7EB0FF;
+      --loss: #FF6B5E;
+      --loss-tint: rgba(217, 45, 32, 0.16);
+      --track: #232730;
+      --bar-old: #4A5260;
+      --shadow: none;
+      --hero-shadow: none;
+      --focus-ring: rgba(76, 141, 248, 0.25);
+      --figure-line: rgba(76, 141, 248, 0.22);
+      --figure-line-loss: rgba(255, 107, 94, 0.22);
     }
   }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
     background: var(--ground);
     color: var(--text);
-    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
     font-variant-numeric: tabular-nums;
     word-break: keep-all;
     overflow-wrap: break-word;
     -webkit-tap-highlight-color: transparent;
-    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
   }
   .wrap {
-    max-width: 720px;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 20px 16px 24px;
+    padding: 32px 24px 44px;
+  }
+
+  /* ── Top bar ─────────────────────────────── */
+  .topbar {
     display: flex;
-    flex-direction: column;
-    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
   }
-  header {
-    padding: 4px 2px 2px;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
   }
-  header h1 {
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--accent-tint);
+    color: var(--accent);
+  }
+  .brand h1 {
     margin: 0;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     line-height: 1.25;
   }
-  header p {
-    margin: 4px 0 0;
+  .brand p {
+    margin: 3px 0 0;
     font-size: 13px;
     color: var(--quiet);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
   }
   .tabs {
+    position: relative;
+    flex: none;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    width: 318px;
+    height: 46px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--track);
+    --tab-index: 0;
+  }
+  .tab-ind {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    bottom: 4px;
+    width: calc((100% - 8px) / 3);
+    border-radius: 999px;
     background: var(--card);
-    padding: 6px;
-    border-radius: 16px;
+    box-shadow: 0 1px 3px rgba(17, 24, 39, 0.10), 0 1px 2px rgba(17, 24, 39, 0.06);
+    transform: translateX(calc(var(--tab-index) * 100%));
+    transition: transform 240ms cubic-bezier(0.22, 0.8, 0.3, 1);
+    pointer-events: none;
   }
   .tab-btn {
+    position: relative;
+    z-index: 1;
     appearance: none;
     border: 0;
     background: transparent;
@@ -86,432 +156,760 @@
     font: inherit;
     font-size: 14px;
     font-weight: 600;
-    min-height: 44px;
-    border-radius: 12px;
+    letter-spacing: -0.01em;
+    border-radius: 999px;
     cursor: pointer;
-    transition: transform 120ms ease-out, opacity 120ms ease-out, background-color 160ms ease-out;
+    min-height: 38px;
+    transition: color 180ms ease;
   }
-  .tab-btn:active { transform: scale(0.97); }
   .tab-btn.active {
-    background: var(--key);
-    color: var(--on-key);
+    color: var(--text);
+    font-weight: 700;
   }
-  .hero {
-    background: linear-gradient(135deg, #14181F 0%, #1E293B 55%, #0F2D27 100%);
-    color: #FFFFFF;
-    border-radius: 20px;
-    padding: 22px 20px;
+  .tab-btn:focus-visible,
+  .chip:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ── Layout ──────────────────────────────── */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 20px;
+    align-items: start;
+  }
+  .col-main {
+    grid-column: 1;
+    grid-row: 1;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 20px;
+    min-width: 0;
   }
-  .hero-top {
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  /* ── Hero result ─────────────────────────── */
+  .hero {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    box-shadow: var(--hero-shadow);
+  }
+  .hero-head {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
   }
   .hero-label {
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.72);
-    margin: 0 0 6px;
-  }
-  .hero-value {
-    font-size: 34px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
     margin: 0;
-  }
-  .hero-value .unit {
-    font-size: 20px;
+    font-size: 13px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.72);
-    margin-left: 2px;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
   }
   .badge {
     display: inline-flex;
     align-items: center;
-    padding: 6px 10px;
+    padding: 6px 11px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
+    letter-spacing: -0.01em;
     white-space: nowrap;
-    background: rgba(255, 255, 255, 0.14);
-    color: #FFFFFF;
   }
-  .badge.good { background: rgba(60, 208, 140, 0.24); color: #8EF0BF; }
-  .badge.warn { background: rgba(245, 180, 76, 0.24); color: #FFD28A; }
-  .badge.bad { background: rgba(255, 120, 112, 0.24); color: #FFB3AE; }
+  .badge.good { background: var(--accent-tint); color: var(--good); }
+  .badge.warn { background: var(--fill); color: var(--quiet); }
+  .badge.bad { background: var(--loss-tint); color: var(--loss); }
+
+  .hero-figure {
+    padding: 18px 18px 16px;
+    border-radius: 16px;
+    background: var(--accent-tint);
+    border: 1px solid var(--figure-line);
+  }
+  .hero.is-loss .hero-figure {
+    background: var(--loss-tint);
+    border-color: var(--figure-line-loss);
+  }
+  .hero-value {
+    margin: 0;
+    font-size: 46px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: var(--good);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .hero.is-loss .hero-value { color: var(--loss); }
+  .hero-value .unit {
+    font-size: 24px;
+    font-weight: 700;
+    margin-left: 4px;
+    letter-spacing: -0.02em;
+  }
+  .hero-value.long { font-size: 36px; }
+  .hero-value.long .unit { font-size: 20px; }
+
   .hero-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 14px;
-    padding: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
   .stat {
     min-width: 0;
+    padding: 11px 10px 10px;
+    border-radius: 13px;
+    background: var(--fill);
   }
   .stat-k {
-    font-size: 11px;
-    color: rgba(255, 255, 255, 0.68);
-    margin-bottom: 3px;
+    margin-bottom: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    white-space: nowrap;
   }
   .stat-v {
-    font-size: 14px;
+    font-size: 20px;
     font-weight: 700;
-    color: #FFFFFF;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
-  .compare-bars {
+  .stat-v.small { font-size: 15px; }
+
+  .compare {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
   }
   .bar-row {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 7px;
   }
   .bar-head {
     display: flex;
     justify-content: space-between;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.8);
+    align-items: baseline;
+    gap: 10px;
+  }
+  .bar-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+  }
+  .bar-val {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .bar-track {
-    height: 8px;
+    height: 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--fill-strong);
     overflow: hidden;
   }
   .bar-fill {
     height: 100%;
     border-radius: 999px;
-    transition: width 220ms ease-out;
+    transition: width 260ms cubic-bezier(0.22, 0.8, 0.3, 1);
   }
-  .bar-fill.old { background: rgba(255, 255, 255, 0.5); }
-  .bar-fill.new { background: #5EEAD4; }
-  .card {
+  .bar-fill.old { background: var(--bar-old); }
+  .bar-fill.new { background: var(--accent); }
+  .bar-fill.new.neg { background: var(--loss); }
+  .bar-diff {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-top: 11px;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .bar-diff span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+  }
+  .bar-diff strong {
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .bar-diff strong.saving { color: var(--good); }
+  .bar-diff strong.cost { color: var(--loss); }
+  .bar-diff strong.zero { color: var(--text); }
+
+  .hero-note {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+  }
+  .hero-note::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .hero.is-loss .hero-note::before { background: var(--loss); }
+
+  /* ── Input panel ─────────────────────────── */
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+  }
+  .card-head {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .card-hint {
+    margin: 0;
+    font-size: 13px;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+    line-height: 1.45;
+  }
+  .period-block {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .period-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+  }
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--line);
     background: var(--card);
-    border-radius: 20px;
-    padding: 18px 18px;
+    color: var(--quiet);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    min-height: 42px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 100ms ease;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(49, 130, 246, 0.25);
+  }
+
+  .field-group {
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .card-title {
-    margin: 0;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+  .field-group + .field-group {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
   }
-  .card-sub {
-    margin: -8px 0 0;
+  .group-title {
+    margin: 0;
     font-size: 13px;
-    color: var(--quiet);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
   }
   .field-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  @media (max-width: 440px) {
-    .field-grid { grid-template-columns: 1fr; }
-    .hero-value { font-size: 29px; }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
   }
   .field {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
     min-width: 0;
   }
+  .field.wide { grid-column: 1 / -1; }
+  .field-grid > .field:only-child { grid-column: 1 / -1; }
   .field label {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--quiet);
+    letter-spacing: -0.01em;
+    line-height: 1.35;
   }
   .input-wrap {
     display: flex;
     align-items: center;
-    background: var(--fill);
-    border-radius: 12px;
+    gap: 5px;
+    min-height: 50px;
     padding: 0 12px;
-    min-height: 46px;
-    transition: box-shadow 120ms ease-out;
+    border-radius: 12px;
+    background: var(--fill);
+    border: 1px solid transparent;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
   }
   .input-wrap:focus-within {
-    box-shadow: 0 0 0 2px var(--key);
+    background: var(--card);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--focus-ring);
   }
-  .input-wrap input, .input-wrap select {
-    appearance: none;
+  .input-wrap input {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0;
     border: 0;
+    outline: none;
     background: transparent;
     color: var(--text);
     font: inherit;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 600;
-    width: 100%;
-    min-width: 0;
-    outline: none;
-    padding: 10px 0;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    caret-color: var(--accent);
   }
   .input-wrap .suffix {
-    font-size: 13px;
-    color: var(--quiet);
-    margin-left: 6px;
-    white-space: nowrap;
-  }
-  .period-row {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .chip {
-    appearance: none;
-    border: 0;
-    background: var(--fill);
-    color: var(--text);
-    font: inherit;
+    flex: none;
+    min-width: 24px;
     font-size: 13px;
     font-weight: 600;
-    min-height: 40px;
-    padding: 0 14px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: transform 120ms ease-out, background-color 150ms ease-out;
+    color: var(--quiet);
+    text-align: left;
+    white-space: nowrap;
   }
-  .chip:active { transform: scale(0.97); }
-  .chip.active {
-    background: var(--key);
-    color: var(--on-key);
+
+  /* ── FAQ ─────────────────────────────────── */
+  .faq { padding: 24px; }
+  .faq-title {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
   }
-  .faq-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  details {
-    background: var(--fill);
-    border-radius: 14px;
-    padding: 0 14px;
-  }
+  .faq-list details { border-top: 1px solid var(--line); }
+  .faq-list details:first-child { border-top: 0; }
   summary {
     list-style: none;
     cursor: pointer;
-    padding: 13px 0;
-    font-size: 14px;
-    font-weight: 600;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 44px;
+    gap: 14px;
+    min-height: 48px;
+    padding: 15px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    line-height: 1.45;
   }
   summary::-webkit-details-marker { display: none; }
   summary::after {
-    content: "+";
-    font-size: 18px;
-    color: var(--quiet);
-    margin-left: 8px;
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-right: 1.7px solid var(--faint);
+    border-bottom: 1.7px solid var(--faint);
+    transform: rotate(45deg) translateY(-2px);
+    transition: transform 200ms ease;
   }
-  details[open] summary::after { content: "−"; }
-  details p {
-    margin: 0;
-    padding: 0 0 14px;
+  details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .detail-body {
+    padding: 0 0 16px;
     font-size: 13px;
     color: var(--quiet);
-    line-height: 1.55;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
   }
-  .formula-text {
-    font-size: 13px;
-    color: var(--quiet);
-    line-height: 1.6;
-    margin: 0;
-  }
+  .detail-body p { margin: 0; }
+  .formula-text { margin: 0; }
+
   .foot {
-    margin: 0;
-    padding: 4px 8px 0;
+    max-width: 640px;
+    margin: 28px auto 0;
     text-align: center;
     font-size: 12px;
-    line-height: 1.55;
+    line-height: 1.6;
     color: var(--faint);
+    letter-spacing: -0.01em;
   }
   .hidden { display: none !important; }
+
+  /* ── Responsive ──────────────────────────── */
+  @media (max-width: 820px) {
+    .wrap { padding: 20px 16px 36px; }
+    .topbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .tabs { width: 100%; }
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .hero {
+      grid-column: auto;
+      grid-row: auto;
+      position: static;
+      padding: 16px;
+      gap: 14px;
+    }
+    .col-main {
+      grid-column: auto;
+      grid-row: auto;
+      gap: 14px;
+    }
+    .panel, .faq { padding: 18px; }
+    .hero-figure { padding: 16px 14px 14px; }
+    .hero-value { font-size: 42px; }
+    .hero-value .unit { font-size: 22px; }
+    .hero-value.long { font-size: 32px; }
+    .stat { padding: 10px 8px; }
+    .stat-v { font-size: 18px; }
+    .stat-v.small { font-size: 14px; }
+  }
+  @media (max-width: 360px) {
+    .hero-value { font-size: 36px; }
+    .stat-v { font-size: 16px; }
+    .field-grid { grid-template-columns: minmax(0, 1fr); }
+    .field.wide, .field-grid > .field:only-child { grid-column: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>갈아타기 손익 계산기</h1>
-    <p>위약금·사은품·할인 종료까지 넣어 실제 순이득을 바로 계산해요.</p>
-  </header>
-
-  <nav class="tabs" role="tablist" aria-label="계산 유형">
-    <button type="button" class="tab-btn active" data-tab="mobile" role="tab" aria-selected="true">알뜰폰</button>
-    <button type="button" class="tab-btn" data-tab="internet" role="tab" aria-selected="false">인터넷</button>
-    <button type="button" class="tab-btn" data-tab="sub" role="tab" aria-selected="false">구독</button>
-  </nav>
-
-  <section class="hero" aria-live="polite">
-    <div class="hero-top">
+  <div class="topbar">
+    <header class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3.2-3.2"/><path d="M17 17H6l3.2 3.2"/></svg>
+      </span>
       <div>
+        <h1>갈아타기 손익 계산기</h1>
+        <p>위약금·사은품·할인 종료 후 요금까지 한눈에 비교</p>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="계산 유형">
+      <span class="tab-ind" aria-hidden="true"></span>
+      <button type="button" class="tab-btn active" data-tab="mobile" role="tab" aria-selected="true">알뜰폰</button>
+      <button type="button" class="tab-btn" data-tab="internet" role="tab" aria-selected="false">인터넷</button>
+      <button type="button" class="tab-btn" data-tab="sub" role="tab" aria-selected="false">구독</button>
+    </nav>
+  </div>
+
+  <main class="layout">
+    <!-- 결과 요약 -->
+    <section class="hero card" id="hero" aria-live="polite">
+      <div class="hero-head">
         <p class="hero-label" id="heroLabel">12개월 기준 예상 순이득</p>
+        <span class="badge good" id="heroBadge">갈아타는 게 이득</span>
+      </div>
+
+      <div class="hero-figure">
         <p class="hero-value" id="heroValue">+0<span class="unit">원</span></p>
       </div>
-      <span class="badge good" id="heroBadge">갈아타기 유리</span>
-    </div>
 
-    <div class="hero-stats">
-      <div class="stat">
-        <div class="stat-k" id="stat1K">월 절약액</div>
-        <div class="stat-v" id="stat1V">0원</div>
-      </div>
-      <div class="stat">
-        <div class="stat-k" id="stat2K">손익분기</div>
-        <div class="stat-v" id="stat2V">즉시</div>
-      </div>
-      <div class="stat">
-        <div class="stat-k" id="stat3K">초기 비용</div>
-        <div class="stat-v" id="stat3V">0원</div>
-      </div>
-    </div>
-
-    <div class="compare-bars">
-      <div class="bar-row">
-        <div class="bar-head"><span>그대로 유지</span><span id="oldTotalTxt">0원</span></div>
-        <div class="bar-track"><div class="bar-fill old" id="oldBar" style="width:100%"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-head"><span>갈아타기 총비용</span><span id="newTotalTxt">0원</span></div>
-        <div class="bar-track"><div class="bar-fill new" id="newBar" style="width:60%"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 알뜰폰 입력 -->
-  <section class="card" id="panel-mobile">
-    <h2 class="card-title">알뜰폰 조건 입력</h2>
-    <p class="card-sub">할인 기간이 끝난 뒤 오르는 요금까지 합산해 계산해요.</p>
-    <div class="field-grid">
-      <div class="field">
-        <label for="m_old">현재 월 요금</label>
-        <div class="input-wrap"><input id="m_old" type="number" inputmode="numeric" value="69000"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="m_new_promo">새 요금 (할인 기간)</label>
-        <div class="input-wrap"><input id="m_new_promo" type="number" inputmode="numeric" value="19800"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="m_promo_months">할인 유지 개월</label>
-        <div class="input-wrap"><input id="m_promo_months" type="number" inputmode="numeric" value="7"><span class="suffix">개월</span></div>
-      </div>
-      <div class="field">
-        <label for="m_new_after">할인 종료 후 요금</label>
-        <div class="input-wrap"><input id="m_new_after" type="number" inputmode="numeric" value="34900"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="m_penalty">남은 약정 위약금</label>
-        <div class="input-wrap"><input id="m_penalty" type="number" inputmode="numeric" value="120000"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="m_usim">유심·가입비</label>
-        <div class="input-wrap"><input id="m_usim" type="number" inputmode="numeric" value="7700"><span class="suffix">원</span></div>
-      </div>
-    </div>
-    <div class="period-row" data-group="m_period">
-      <button type="button" class="chip" data-val="6">6개월</button>
-      <button type="button" class="chip active" data-val="12">12개월</button>
-      <button type="button" class="chip" data-val="24">24개월</button>
-    </div>
-  </section>
-
-  <!-- 인터넷 입력 -->
-  <section class="card hidden" id="panel-internet">
-    <h2 class="card-title">인터넷 갈아타기 입력</h2>
-    <p class="card-sub">현금 사은품과 설치비를 모두 반영해 비교해요.</p>
-    <div class="field-grid">
-      <div class="field">
-        <label for="i_old">현재 월 요금</label>
-        <div class="input-wrap"><input id="i_old" type="number" inputmode="numeric" value="38500"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="i_new">새 월 요금</label>
-        <div class="input-wrap"><input id="i_new" type="number" inputmode="numeric" value="33000"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="i_penalty">약정 해지 위약금</label>
-        <div class="input-wrap"><input id="i_penalty" type="number" inputmode="numeric" value="180000"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="i_gift">신규 가입 사은품</label>
-        <div class="input-wrap"><input id="i_gift" type="number" inputmode="numeric" value="470000"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="i_install">설치비·가입비</label>
-        <div class="input-wrap"><input id="i_install" type="number" inputmode="numeric" value="36300"><span class="suffix">원</span></div>
-      </div>
-    </div>
-    <div class="period-row" data-group="i_period">
-      <button type="button" class="chip" data-val="12">12개월</button>
-      <button type="button" class="chip" data-val="24">24개월</button>
-      <button type="button" class="chip active" data-val="36">36개월</button>
-    </div>
-  </section>
-
-  <!-- 구독 입력 -->
-  <section class="card hidden" id="panel-sub">
-    <h2 class="card-title">구독 정리·연간 결제 입력</h2>
-    <p class="card-sub">월 결제→연간 결제 전환 또는 다른 서비스로 옮길 때예요.</p>
-    <div class="field-grid">
-      <div class="field">
-        <label for="s_old">현재 월 구독료</label>
-        <div class="input-wrap"><input id="s_old" type="number" inputmode="numeric" value="17000"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="s_new">바꿀 요금 (월 환산)</label>
-        <div class="input-wrap"><input id="s_new" type="number" inputmode="numeric" value="10900"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="s_loss">중복/잔여 손실</label>
-        <div class="input-wrap"><input id="s_loss" type="number" inputmode="numeric" value="0"><span class="suffix">원</span></div>
-      </div>
-      <div class="field">
-        <label for="s_months">비교 기간</label>
-        <div class="input-wrap">
-          <select id="s_months">
-            <option value="12" selected>12개월</option>
-            <option value="24">24개월</option>
-          </select>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-k">손익분기</div>
+          <div class="stat-v" id="statBE">즉시</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">월 평균 절약</div>
+          <div class="stat-v" id="statMonthly">+0원</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k" id="statInitK">초기 순비용</div>
+          <div class="stat-v" id="statInit">0원</div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 계산 공식과 자주 묻는 질문 -->
-  <section class="card">
-    <h2 class="card-title">계산 공식과 자주 묻는 질문</h2>
-    <p class="formula-text">
-      순이득 = (현재 요금 × 비교 기간) − (새 요금 합계 + 위약금 + 초기 비용 − 사은품).<br>
-      할인 기간이 있는 요금제는 할인 적용 개월과 할인 종료 후 요금을 나눠 합산하고, 초기 비용에는 위약금·유심비·설치비처럼 한 번에 나가는 돈을 넣습니다. 사은품·현금 지원은 초기 비용에서 빼서 계산해요. 모든 금액은 입력한 비교 기간(개월) 기준이며, 실제 청구액은 통신사 약정·부가세·프로모션 조건에 따라 달라질 수 있어요.
-    </p>
-    <div class="faq-list">
-      <details>
-        <summary>알뜰폰 할인 기간 끝나면 바로 옮겨도 되나요?</summary>
-        <p>무약정 요금제는 위약금이 없어 할인 종료일에 맞춰 다른 통신사로 옮기는 편이 유리해요. 다만 번호이동 후 90일 제한(중립기관 승인 필요)과 유심 비용을 함께 계산하세요.</p>
-      </details>
-      <details>
-        <summary>인터넷 약정 중 해지하면 사은품을 돌려줘야 하나요?</summary>
-        <p>신규 가입 후 보통 1년(365일) 이내에 해지하면 받은 사은품을 전액 또는 일할 반환해야 해요. 위 계산기의 ‘약정 해지 위약금’ 칸에 예상 반환액까지 합쳐 넣으면 정확해요.</p>
-      </details>
-      <details>
-        <summary>예시: 인터넷 위약금 18만 원일 때 언제 갈아타야 할까요?</summary>
-        <p>월 요금이 38,500원에서 33,000원으로 줄고, 신규 사은품 47만 원에 설치비 36,300원이 든다면 초기 순혜택이 +253,700원이라 갈아타는 즉시 본전을 넘는 구조예요.</p>
-      </details>
-    </div>
-  </section>
+      <div class="compare">
+        <div class="bar-row">
+          <div class="bar-head"><span class="bar-label">기존 유지</span><span class="bar-val" id="oldTotalTxt">0원</span></div>
+          <div class="bar-track"><div class="bar-fill old" id="oldBar" style="width:100%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span class="bar-label">갈아타기 총비용</span><span class="bar-val" id="newTotalTxt">0원</span></div>
+          <div class="bar-track"><div class="bar-fill new" id="newBar" style="width:60%"></div></div>
+        </div>
+        <div class="bar-diff">
+          <span>총비용 차이</span>
+          <strong id="diffTxt">0원</strong>
+        </div>
+      </div>
 
-  <p class="foot">입력한 값은 이 브라우저에만 저장되며 서버로 전송되지 않아요.<br>계산 결과는 참고용으로, 실제 요금·위약금은 통신사 약정 조건을 확인하세요.</p>
+      <p class="hero-note" id="heroNote">초기 순비용 127,700원을 3개월 만에 회수해요</p>
+    </section>
+
+    <div class="col-main">
+      <!-- 알뜰폰 입력 -->
+      <section class="card panel" id="panel-mobile">
+        <div class="card-head">
+          <h2 class="card-title">알뜰폰 조건</h2>
+          <p class="card-hint">할인 기간이 끝난 뒤 오르는 요금까지 합산해요.</p>
+        </div>
+
+        <div class="period-block">
+          <span class="period-label">비교 기간</span>
+          <div class="chips" data-group="m_period" role="group" aria-label="비교 기간">
+            <button type="button" class="chip" data-val="6" aria-pressed="false">6개월</button>
+            <button type="button" class="chip active" data-val="12" aria-pressed="true">12개월</button>
+            <button type="button" class="chip" data-val="24" aria-pressed="false">24개월</button>
+            <button type="button" class="chip" data-val="36" aria-pressed="false">36개월</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">현재 조건</h3>
+          <div class="field-grid">
+            <div class="field wide">
+              <label for="m_old">현재 월 요금</label>
+              <div class="input-wrap"><input id="m_old" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="69000"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">바꿀 조건</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="m_new_promo">새 요금 (할인 기간)</label>
+              <div class="input-wrap"><input id="m_new_promo" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="19800"><span class="suffix">원</span></div>
+            </div>
+            <div class="field">
+              <label for="m_promo_months">할인 유지 개월</label>
+              <div class="input-wrap"><input id="m_promo_months" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="7"><span class="suffix">개월</span></div>
+            </div>
+            <div class="field wide">
+              <label for="m_new_after">할인 종료 후 요금</label>
+              <div class="input-wrap"><input id="m_new_after" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="34900"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">초기 비용</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="m_penalty">남은 약정 위약금</label>
+              <div class="input-wrap"><input id="m_penalty" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="120000"><span class="suffix">원</span></div>
+            </div>
+            <div class="field">
+              <label for="m_usim">유심·가입비</label>
+              <div class="input-wrap"><input id="m_usim" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="7700"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 인터넷 입력 -->
+      <section class="card panel hidden" id="panel-internet">
+        <div class="card-head">
+          <h2 class="card-title">인터넷 조건</h2>
+          <p class="card-hint">신규 가입 사은품은 초기 비용에서 차감해요.</p>
+        </div>
+
+        <div class="period-block">
+          <span class="period-label">비교 기간</span>
+          <div class="chips" data-group="i_period" role="group" aria-label="비교 기간">
+            <button type="button" class="chip" data-val="6" aria-pressed="false">6개월</button>
+            <button type="button" class="chip" data-val="12" aria-pressed="false">12개월</button>
+            <button type="button" class="chip" data-val="24" aria-pressed="false">24개월</button>
+            <button type="button" class="chip active" data-val="36" aria-pressed="true">36개월</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">현재 조건</h3>
+          <div class="field-grid">
+            <div class="field wide">
+              <label for="i_old">현재 월 요금</label>
+              <div class="input-wrap"><input id="i_old" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="38500"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">바꿀 조건</h3>
+          <div class="field-grid">
+            <div class="field wide">
+              <label for="i_new">새 월 요금</label>
+              <div class="input-wrap"><input id="i_new" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="33000"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">초기 비용 · 사은품</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="i_penalty">약정 해지 위약금</label>
+              <div class="input-wrap"><input id="i_penalty" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="180000"><span class="suffix">원</span></div>
+            </div>
+            <div class="field">
+              <label for="i_install">설치비·가입비</label>
+              <div class="input-wrap"><input id="i_install" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="36300"><span class="suffix">원</span></div>
+            </div>
+            <div class="field wide">
+              <label for="i_gift">신규 가입 사은품</label>
+              <div class="input-wrap"><input id="i_gift" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="470000"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 구독 입력 -->
+      <section class="card panel hidden" id="panel-sub">
+        <div class="card-head">
+          <h2 class="card-title">구독 조건</h2>
+          <p class="card-hint">월 결제→연간 결제 전환 등은 월 환산 금액으로 입력해요.</p>
+        </div>
+
+        <div class="period-block">
+          <span class="period-label">비교 기간</span>
+          <div class="chips" data-group="s_period" role="group" aria-label="비교 기간">
+            <button type="button" class="chip" data-val="6" aria-pressed="false">6개월</button>
+            <button type="button" class="chip active" data-val="12" aria-pressed="true">12개월</button>
+            <button type="button" class="chip" data-val="24" aria-pressed="false">24개월</button>
+            <button type="button" class="chip" data-val="36" aria-pressed="false">36개월</button>
+          </div>
+          <select id="s_months" class="hidden" aria-hidden="true" tabindex="-1">
+            <option value="6">6개월</option>
+            <option value="12" selected>12개월</option>
+            <option value="24">24개월</option>
+            <option value="36">36개월</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">현재 조건</h3>
+          <div class="field-grid">
+            <div class="field wide">
+              <label for="s_old">현재 월 구독료</label>
+              <div class="input-wrap"><input id="s_old" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="17000"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">바꿀 조건</h3>
+          <div class="field-grid">
+            <div class="field wide">
+              <label for="s_new">바꿀 요금 (월 환산)</label>
+              <div class="input-wrap"><input id="s_new" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="10900"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <h3 class="group-title">초기 비용</h3>
+          <div class="field-grid">
+            <div class="field wide">
+              <label for="s_loss">중복/잔여 손실</label>
+              <div class="input-wrap"><input id="s_loss" type="text" inputmode="numeric" autocomplete="off" data-format="num" value="0"><span class="suffix">원</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 계산 공식과 자주 묻는 질문 -->
+      <section class="card faq">
+        <h2 class="faq-title">계산 기준과 자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details>
+            <summary>계산 공식은 어떻게 되나요?</summary>
+            <div class="detail-body">
+              <p class="formula-text">
+                순이득 = (현재 요금 × 비교 기간) − (새 요금 합계 + 위약금 + 초기 비용 − 사은품).<br>
+                할인 기간이 있는 요금제는 할인 적용 개월과 할인 종료 후 요금을 나눠 합산하고, 초기 비용에는 위약금·유심비·설치비처럼 한 번에 나가는 돈을 넣습니다. 사은품·현금 지원은 초기 비용에서 빼서 계산해요. 모든 금액은 입력한 비교 기간(개월) 기준이며, 실제 청구액은 통신사 약정·부가세·프로모션 조건에 따라 달라질 수 있어요.
+              </p>
+            </div>
+          </details>
+          <details>
+            <summary>알뜰폰 할인 기간 끝나면 바로 옮겨도 되나요?</summary>
+            <div class="detail-body">
+              <p>무약정 요금제는 위약금이 없어 할인 종료일에 맞춰 다른 통신사로 옮기는 편이 유리해요. 다만 번호이동 후 90일 제한(중립기관 승인 필요)과 유심 비용을 함께 계산하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>인터넷 약정 중 해지하면 사은품을 돌려줘야 하나요?</summary>
+            <div class="detail-body">
+              <p>신규 가입 후 보통 1년(365일) 이내에 해지하면 받은 사은품을 전액 또는 일할 반환해야 해요. 위 계산기의 ‘약정 해지 위약금’ 칸에 예상 반환액까지 합쳐 넣으면 정확해요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>예시: 인터넷 위약금 18만 원일 때 언제 갈아타야 할까요?</summary>
+            <div class="detail-body">
+              <p>월 요금이 38,500원에서 33,000원으로 줄고, 신규 사은품 47만 원에 설치비 36,300원이 든다면 초기 순혜택이 +253,700원이라 갈아타는 즉시 본전을 넘는 구조예요.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <p class="foot">입력값은 기기 브라우저에만 저장되며 서버로 전송되지 않아요 · 실제 요금과 위약금은 통신사 조건을 확인하세요.</p>
 </div>
 
 <script>
@@ -519,10 +917,31 @@
   const num = (id) => {
     const el = document.getElementById(id);
     if (!el) return 0;
-    const v = parseFloat(el.value);
+    const v = parseFloat(String(el.value).replace(/[^\d.]/g, ''));
     return Number.isFinite(v) && v >= 0 ? v : 0;
   };
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
+
+  const formatDigits = (str) => {
+    const digits = String(str).replace(/[^\d]/g, '').replace(/^0+(?=\d)/, '');
+    if (!digits) return '';
+    return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  };
+
+  const formatLive = (el) => {
+    const raw = el.value;
+    const caret = el.selectionStart == null ? raw.length : el.selectionStart;
+    const digitsBefore = raw.slice(0, caret).replace(/[^\d]/g, '').length;
+    const formatted = formatDigits(raw);
+    el.value = formatted;
+    let pos = 0;
+    let seen = 0;
+    while (pos < formatted.length && seen < digitsBefore) {
+      if (/\d/.test(formatted[pos])) seen++;
+      pos++;
+    }
+    try { el.setSelectionRange(pos, pos); } catch {}
+  };
 
   const safeGet = (k, fallback) => {
     try {
@@ -534,10 +953,14 @@
     try { localStorage.setItem(k, String(v)); } catch {}
   };
 
+  const tabOrder = ['mobile', 'internet', 'sub'];
+  const savedTab = safeGet('sc_tab', 'mobile');
+
   let state = {
-    tab: safeGet('sc_tab', 'mobile'),
+    tab: tabOrder.includes(savedTab) ? savedTab : 'mobile',
     m_period: parseInt(safeGet('sc_m_period', '12'), 10) || 12,
     i_period: parseInt(safeGet('sc_i_period', '36'), 10) || 36,
+    s_period: 12,
   };
 
   const inputIds = ['m_old','m_new_promo','m_promo_months','m_new_after','m_penalty','m_usim','i_old','i_new','i_penalty','i_gift','i_install','s_old','s_new','s_loss','s_months'];
@@ -546,15 +969,18 @@
     if (!el) return;
     const saved = safeGet('sc_' + id, null);
     if (saved !== null) el.value = saved;
-    el.addEventListener('input', () => {
-      safeSet('sc_' + id, el.value);
+    const isNum = el.dataset.format === 'num';
+    if (isNum) el.value = formatDigits(el.value);
+    const onEdit = () => {
+      if (isNum) formatLive(el);
+      safeSet('sc_' + id, isNum ? el.value.replace(/[^\d]/g, '') : el.value);
       render();
-    });
-    el.addEventListener('change', () => {
-      safeSet('sc_' + id, el.value);
-      render();
-    });
+    };
+    el.addEventListener('input', onEdit);
+    el.addEventListener('change', onEdit);
   });
+
+  state.s_period = parseInt(document.getElementById('s_months').value, 10) || 12;
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -565,12 +991,19 @@
     });
   });
 
-  document.querySelectorAll('.period-row').forEach((row) => {
+  document.querySelectorAll('.chips').forEach((row) => {
     const group = row.dataset.group;
     row.querySelectorAll('.chip').forEach((chip) => {
       chip.addEventListener('click', () => {
-        state[group] = parseInt(chip.dataset.val, 10);
-        safeSet('sc_' + group, state[group]);
+        const val = parseInt(chip.dataset.val, 10);
+        state[group] = val;
+        if (group === 's_period') {
+          const sel = document.getElementById('s_months');
+          if (sel) sel.value = String(val);
+          safeSet('sc_s_months', val);
+        } else {
+          safeSet('sc_' + group, val);
+        }
         syncChips();
         render();
       });
@@ -583,16 +1016,20 @@
       btn.classList.toggle('active', active);
       btn.setAttribute('aria-selected', active ? 'true' : 'false');
     });
-    ['mobile', 'internet', 'sub'].forEach((t) => {
+    tabOrder.forEach((t) => {
       document.getElementById('panel-' + t).classList.toggle('hidden', t !== state.tab);
     });
+    const tabs = document.querySelector('.tabs');
+    if (tabs) tabs.style.setProperty('--tab-index', Math.max(0, tabOrder.indexOf(state.tab)));
   }
 
   function syncChips() {
-    document.querySelectorAll('.period-row').forEach((row) => {
+    document.querySelectorAll('.chips').forEach((row) => {
       const group = row.dataset.group;
       row.querySelectorAll('.chip').forEach((chip) => {
-        chip.classList.toggle('active', parseInt(chip.dataset.val, 10) === state[group]);
+        const active = parseInt(chip.dataset.val, 10) === state[group];
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     });
   }
@@ -662,34 +1099,80 @@
     }
 
     const net = oldTotal - newTotal;
+    const absNet = Math.round(Math.abs(net));
     const sign = net >= 0 ? '+' : '−';
+    const hero = document.getElementById('hero');
 
     document.getElementById('heroLabel').textContent = `${months}개월 기준 예상 순이득`;
-    document.getElementById('heroValue').innerHTML = `${sign}${fmt(Math.abs(net))}<span class="unit">원</span>`;
+    const heroValue = document.getElementById('heroValue');
+    heroValue.innerHTML = `${sign}${fmt(absNet)}<span class="unit">원</span>`;
+    heroValue.classList.toggle('long', `${sign}${fmt(absNet)}원`.length > 11);
+
+    const isLoss = net < 0;
+    hero.classList.toggle('is-loss', isLoss);
 
     const badge = document.getElementById('heroBadge');
     badge.className = 'badge';
     if (net > 50000) {
-      badge.textContent = '갈아타기 유리';
+      badge.textContent = '갈아타는 게 이득';
       badge.classList.add('good');
     } else if (net >= 0) {
-      badge.textContent = '약간 유리';
+      badge.textContent = '약간 이득';
       badge.classList.add('warn');
     } else {
       badge.textContent = '유지가 유리';
       badge.classList.add('bad');
     }
 
-    document.getElementById('stat1V').textContent = `${monthlyDiff >= 0 ? '+' : '−'}${fmt(Math.abs(monthlyDiff))}원`;
-    document.getElementById('stat2V').textContent = breakEven === 0 ? '즉시' : (breakEven ? `${breakEven}개월` : '회수 불가');
-    document.getElementById('stat3K').textContent = initCost < 0 ? '초기 순혜택' : '초기 순비용';
-    document.getElementById('stat3V').textContent = `${initCost < 0 ? '+' : ''}${fmt(Math.abs(initCost))}원`;
+    const beText = breakEven === 0 ? '즉시' : (breakEven ? `${breakEven}개월` : '회수 불가');
+    const statBE = document.getElementById('statBE');
+    statBE.textContent = beText;
+    statBE.classList.toggle('small', beText.length > 8);
+
+    const monthlyText = `${monthlyDiff >= 0 ? '+' : '−'}${fmt(Math.abs(monthlyDiff))}원`;
+    const statMonthly = document.getElementById('statMonthly');
+    statMonthly.textContent = monthlyText;
+    statMonthly.classList.toggle('small', monthlyText.length > 8);
+
+    document.getElementById('statInitK').textContent = initCost < 0 ? '초기 순혜택' : '초기 순비용';
+    const initText = `${initCost < 0 ? '+' : ''}${fmt(Math.abs(initCost))}원`;
+    const statInit = document.getElementById('statInit');
+    statInit.textContent = initText;
+    statInit.classList.toggle('small', initText.length > 8);
 
     const maxV = Math.max(oldTotal, Math.max(0, newTotal), 1);
     document.getElementById('oldTotalTxt').textContent = `${fmt(oldTotal)}원`;
     document.getElementById('newTotalTxt').textContent = `${fmt(newTotal)}원`;
     document.getElementById('oldBar').style.width = `${Math.max(4, Math.round((oldTotal / maxV) * 100))}%`;
-    document.getElementById('newBar').style.width = `${Math.max(4, Math.round((Math.max(0, newTotal) / maxV) * 100))}%`;
+    const newBar = document.getElementById('newBar');
+    newBar.style.width = `${Math.max(4, Math.round((Math.max(0, newTotal) / maxV) * 100))}%`;
+    newBar.classList.toggle('neg', isLoss);
+
+    const diff = newTotal - oldTotal;
+    const diffTxt = document.getElementById('diffTxt');
+    if (Math.round(diff) === 0) {
+      diffTxt.textContent = '0원';
+      diffTxt.className = 'zero';
+    } else {
+      diffTxt.textContent = `${diff < 0 ? '−' : '+'}${fmt(Math.abs(diff))}원`;
+      diffTxt.className = diff < 0 ? 'saving' : 'cost';
+    }
+
+    let noteText;
+    if (net < 0) {
+      noteText = `비교 기간 동안은 지금 조건이 ${fmt(Math.abs(net))}원 더 유리해요`;
+    } else if (net === 0) {
+      noteText = '두 조건의 총비용이 같아요';
+    } else if (breakEven === 0) {
+      noteText = initCost < 0
+        ? `초기 순혜택 ${fmt(Math.abs(initCost))}원 덕분에 시작부터 이득이에요`
+        : '초기 비용 없이 시작부터 절약돼요';
+    } else if (breakEven) {
+      noteText = `초기 순비용 ${fmt(initCost)}원을 ${breakEven}개월 만에 회수해요`;
+    } else {
+      noteText = '월 요금 차이로는 초기 비용을 회수하기 어려워요';
+    }
+    document.getElementById('heroNote').textContent = noteText;
   }
 
   syncTabs();
